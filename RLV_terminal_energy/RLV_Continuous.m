@@ -55,8 +55,8 @@ for k = 1:nPhase
 
     phaseout(k).dynamics = [xdot_n, hdot_n, zdot_n, Vdot_n, gammadot_n, psidot_n];
 
-    % 路径约束
-    ny = sqrt(L.^2 + D.^2) ./ (m * g);
+    % 路径约束（与载荷因子定义一致：升力在垂直于速度平面内的分量 / mg）
+    ny = (L .* cos(mu)) ./ (m .* g);
     qn = q ./ aux.qbar;
     dhac2_n = (Xn - aux.X_HAC / aux.Rbar).^2 + (Zn - aux.Z_HAC / aux.Rbar).^2;
     phaseout(k).path = [ny, qn, dhac2_n];
