@@ -92,8 +92,8 @@ Zf_target = auxdata.Z_HAC + auxdata.R_HAC*sin(theta_end);
 psiFinalNominal = theta_end + pi/2;
 psiFinalTol = 15*D2R;
 
-nyMin = 0; nyMax = 2.5;
-qMin = 0; qMax = 50e3/qbar;
+nyMin = 0; nyMax = p.n_max;
+qMin = 0; qMax = p.q_max/qbar;
 hacR2 = (auxdata.R_HAC/Rbar)^2;
 hacTol = (0.6e3/Rbar)^2;
 
@@ -300,7 +300,7 @@ saveas(fig2, 'taem_energy_corridor.png');
 
 fig3 = figure('Name','TAEM 约束');
 subplot(1,2,1); plot(time,ny,'LineWidth',1.4); hold on; yline(nyMax,'r--'); grid on; xlabel('Time [s]'); ylabel('n_y');
-subplot(1,2,2); plot(time,q/1e3,'LineWidth',1.4); hold on; yline(50,'r--'); grid on; xlabel('Time [s]'); ylabel('q [kPa]');
+subplot(1,2,2); plot(time,q/1e3,'LineWidth',1.4); hold on; yline(p.q_max/1e3,'r--'); grid on; xlabel('Time [s]'); ylabel('q [kPa]');
 saveas(fig3, 'taem_constraints.png');
 
 % ---------- TAEM 段单独三维轨迹 ----------

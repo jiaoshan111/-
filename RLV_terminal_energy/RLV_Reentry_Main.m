@@ -68,8 +68,8 @@ hfHi = (H_taem + 2e3)/Rbar;
 VfLo = 150/Vbar;
 VfHi = 1200/Vbar;
 
-nyMin = 0; nyMax = 4;
-qMin = 0; qMax = 50e3/qbar;
+nyMin = 0; nyMax = p.n_max;
+qMin = 0; qMax = p.q_max/qbar;
 
 bounds.phase(1).initialtime.lower = t0;
 bounds.phase(1).initialtime.upper = t0;
@@ -155,7 +155,8 @@ end
 q = 0.5*rho.*V.^2;
 L = q.*auxdata.Sref.*CL;
 D = q.*auxdata.Sref.*CD;
-ny = sqrt(L.^2+D.^2)/(auxdata.m*gbar);
+mu_rad = solution.phase(1).control(:,1);
+ny = (L.*cos(mu_rad))./(auxdata.m*gbar);
 E = 0.5*V.^2 + gbar*H;
 
 reentry = struct();
@@ -188,7 +189,7 @@ saveas(fig1, 'reentry_overview.png');
 
 fig2 = figure('Name','再入段约束与能量');
 subplot(1,3,1); plot(time,ny,'LineWidth',1.4); hold on; yline(nyMax,'r--'); grid on; xlabel('Time [s]'); ylabel('n_y');
-subplot(1,3,2); plot(time,q/1e3,'LineWidth',1.4); hold on; yline(50,'r--'); grid on; xlabel('Time [s]'); ylabel('q [kPa]');
+subplot(1,3,2); plot(time,q/1e3,'LineWidth',1.4); hold on; yline(p.q_max/1e3,'r--'); grid on; xlabel('Time [s]'); ylabel('q [kPa]');
 subplot(1,3,3); plot(H/1e3,E/1e6,'LineWidth',1.4); grid on; xlabel('H [km]'); ylabel('E [MJ/kg]');
 saveas(fig2, 'reentry_constraints_energy.png');
 
